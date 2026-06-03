@@ -307,6 +307,7 @@ uv run python scripts/train_qwen36.py \
 
 要实现的文件：
 
+- `mini_megatron/cli.py`
 - `scripts/train_qwen36.py`
 - `scripts/slurm_qwen36.sh`
 
@@ -322,6 +323,7 @@ uv run python scripts/train_qwen36.py \
 
 - `apply_cli_overrides(cfg, args)`
 - 检查 CLI 覆盖后调用 `cfg.validate()`
+- 确认 `uv run mini-qwen36 --help` 和 `uv run python scripts/train_qwen36.py --help` 都可用
 - 根据你的集群填写 Slurm 模板里的 account、partition、container、mount、workdir、logdir
 
 关键检查点：

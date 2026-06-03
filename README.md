@@ -13,6 +13,34 @@
 
 初始状态下，大多数测试会因为 `NotImplementedError` 失败。这是刻意设计的：测试就是你的练习验收目标。
 
+## uv 环境
+
+只安装轻量基础包：
+
+```bash
+cd mini-megatron
+uv sync --no-dev
+```
+
+开发环境：
+
+```bash
+uv sync --group dev
+```
+
+训练环境，包含 PyTorch：
+
+```bash
+uv sync --group dev --extra train
+```
+
+训练入口既可以用脚本，也可以用 uv 生成的 console script：
+
+```bash
+uv run python scripts/train_qwen36.py --help
+uv run mini-qwen36 --help
+```
+
 ## 骨架文件
 
 - `mini_megatron/config.py`：配置 dataclass 和校验入口。
@@ -23,6 +51,7 @@
 - `mini_megatron/forward_step.py`：causal LM forward step 签名。
 - `mini_megatron/training_core.py`：Megatron-LM 风格 setup、schedule、train step 签名。
 - `mini_megatron/trainer.py`：把 distributed、provider、schedule、日志、checkpoint 串起来的入口。
+- `mini_megatron/cli.py`：训练 CLI 入口。
 - `scripts/train_qwen36.py`：训练 CLI 骨架。
 - `scripts/slurm_qwen36.sh`：Linux 集群 Slurm 模板。
 
@@ -42,7 +71,8 @@
 骨架语法检查：
 
 ```bash
-uv run python -m compileall -q mini-megatron
+cd mini-megatron
+uv run python -m compileall -q .
 ```
 
 章节测试示例：

@@ -25,6 +25,7 @@ srun --mpi=pmix --no-kill \
   --pty bash
 
 cd /opt/Megatron-Bridge/mini-megatron
+uv sync --group dev --extra train
 uv run python -m compileall -q .
 ```
 
